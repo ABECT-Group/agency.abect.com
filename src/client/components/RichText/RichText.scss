@@ -211,16 +211,19 @@
         overflow: hidden;
         box-shadow: 0 4px 16px var(--shadow-dark);
 
-        thead {
+        /* Шапка: <th> у <thead> або (так рендерить таблиці Lexical) перший рядок <tbody> */
+        th {
             background: var(--accent-alpha-10);
+            color: var(--white);
+            font-weight: 700;
+            padding: 16px;
+            text-align: left;
+            vertical-align: bottom;
+            border-bottom: 2px solid var(--logo-mark);
+        }
 
-            th {
-                color: var(--white);
-                font-weight: 700;
-                padding: 16px;
-                text-align: left;
-                border-bottom: 2px solid var(--logo-mark);
-            }
+        td {
+            vertical-align: top;
         }
 
         tbody {

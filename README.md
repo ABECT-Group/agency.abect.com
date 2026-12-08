@@ -60,7 +60,7 @@ npm run lint                 # ESLint
 npm run generate:types       # типи Payload після зміни колекцій
 npm run generate:importmap   # import map адмінки
 
-npm run import:blog          # статті з content/blog-drafts/*.md → CMS як чернетки (REST, логін адмінки; див. коментар у src/scripts/import-blog-drafts.ts)
+npm run import:blog          # статті з теки IMPORT_DIR (*.md UA+EN + обкладинки) → CMS як чернетки (REST, логін адмінки; DRY_RUN=1 — лише перевірка; див. src/scripts/import-blog.ts)
 npm run seed:test            # тестові дані в ЛОКАЛЬНУ БД: статті, проєкти, калькулятор, заявки, адмін seed-test@abect.local
 npm run posts:contacts       # статті CMS: сайт → agency.abect.com, пошта → agency@abect.com (REST, логін адмінки; лише план без APPLY=1)
 npm run service:weblium-only # послуга → «Лише на конструкторі» (REST, логін адмінки; див. коментар у src/scripts/service-to-weblium-only.ts)

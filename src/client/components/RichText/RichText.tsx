@@ -24,6 +24,14 @@ const makeConverters = (ids: WeakMap<object, string>): JSXConvertersFunction<Def
         const id = ids.get(node);
         return id ? <Tag id={id}>{text}</Tag> : <Tag>{text}</Tag>;
     },
+    // Комірка таблиці без вбудованих стилів Payload (сіра рамка #ccc, padding) — вигляд задає RichText.scss.
+    // Рядок-шапка з редактора — <th> у <tbody> (headerState > 0).
+    tablecell: ({ node, nodesToJSX }) => {
+        const Tag = node.headerState > 0 ? 'th' : 'td';
+        const colSpan = node.colSpan && node.colSpan > 1 ? node.colSpan : undefined;
+        const rowSpan = node.rowSpan && node.rowSpan > 1 ? node.rowSpan : undefined;
+        return <Tag colSpan={colSpan} rowSpan={rowSpan}>{nodesToJSX({ nodes: node.children })}</Tag>;
+    },
 });
 
 class RichTextErrorBoundary extends React.Component<

@@ -11,7 +11,7 @@
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
     "lint": "eslint .",
     "pl": "cross-env NODE_OPTIONS=--no-deprecation payload",
-    "import:blog": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/import-blog-drafts.ts",
+    "import:blog": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/import-blog.ts",
     "seed:services": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/seed-services.ts",
     "seed:test": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/seed-test-local.ts",
     "service:weblium-only": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/service-to-weblium-only.ts",
