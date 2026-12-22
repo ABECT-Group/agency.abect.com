@@ -1,7 +1,7 @@
 import { setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 import './PrivacyPolicy.scss';
-import { SITE_URL } from '@/client/config/site';
+import { SITE_URL, CONTACTS } from '@/client/config/site';
 
 type Params = { params: Promise<{ locale: string }> };
 
@@ -193,7 +193,7 @@ function ContentUA() {
           З питань конфіденційності:{' '}
           <a href="mailto:agency@abect.com">agency@abect.com</a>
           <br />
-          Telegram: <a href="https://t.me/+380980275819" target="_blank" rel="noopener noreferrer">+380 98 027 5819</a>
+          Telegram: <a href={CONTACTS.telegramUrl} target="_blank" rel="noopener noreferrer">{CONTACTS.telegram}</a>
         </p>
       </section>
     </>
@@ -332,7 +332,7 @@ function ContentEN() {
           <a href="mailto:agency@abect.com">agency@abect.com</a>
           <br />
           Telegram:{' '}
-          <a href="https://t.me/+380980275819" target="_blank" rel="noopener noreferrer">+380 98 027 5819</a>
+          <a href={CONTACTS.telegramUrl} target="_blank" rel="noopener noreferrer">{CONTACTS.telegram}</a>
         </p>
       </section>
     </>

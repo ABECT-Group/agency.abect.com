@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { Link } from '@/client/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import type { CardPortfolio } from '@/client/lib/cards';
+import { TIME_ZONE } from '@/client/config/site';
 import './PortfolioCard.scss';
 
 interface PortfolioCardProps {
@@ -24,6 +25,7 @@ export default function PortfolioCard({ project, locale, eager = false }: Portfo
 			: '/images/placeholder-project.jpg';
 
 	const formattedDate = new Date(project.projectDate).toLocaleDateString(locale === 'en' ? 'en-US' : 'uk-UA', {
+		timeZone: TIME_ZONE,
 		year: 'numeric',
 		month: 'long'
 	});

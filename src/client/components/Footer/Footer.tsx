@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Link, usePathname } from '@/client/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { Send, Smartphone, Mail, Phone } from 'lucide-react';
+import { CONTACTS } from '@/client/config/site';
 import './Footer.scss';
 
 export default function Footer() {
@@ -20,21 +21,22 @@ export default function Footer() {
 	];
 
 	const contactLinks = [
-		{ href: 'https://t.me/+380980275819', icon: <Send size={20} />, label: 'Telegram' },
-		{ href: 'viber://chat/?number=%2B380980275819', icon: <Phone size={20} />, label: 'Viber' }
+		{ href: CONTACTS.telegramUrl, icon: <Send size={20} />, label: 'Telegram', external: true },
+		// viber:// відкриває застосунок — без нової (порожньої) вкладки
+		{ href: CONTACTS.viberUrl, icon: <Phone size={20} />, label: 'Viber', external: false }
 	];
 
 	const contactInfo = [
 		{
 			icon: <Mail />,
-			href: 'mailto:agency@abect.com',
-			text: 'agency@abect.com',
+			href: CONTACTS.emailUrl,
+			text: CONTACTS.email,
 			type: 'email'
 		},
 		{
 			icon: <Smartphone />,
-			href: 'tel:+380980275819',
-			text: '+38 (098) 027-58-19',
+			href: CONTACTS.phoneUrl,
+			text: CONTACTS.phone,
 			type: 'telephone'
 		}
 	];
@@ -106,8 +108,8 @@ export default function Footer() {
 									<a
 										key={index}
 										href={contact.href}
-										target="_blank"
-										rel="noopener noreferrer"
+										target={contact.external ? '_blank' : undefined}
+										rel={contact.external ? 'noopener noreferrer' : undefined}
 										className="footer__social-link glass"
 										aria-label={contact.label}
 									>

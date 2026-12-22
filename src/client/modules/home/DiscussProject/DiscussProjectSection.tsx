@@ -1,7 +1,8 @@
 import { JSX } from 'react';
 import type { ServiceType } from '@/payload-types';
 import { getAllServices } from '@/client/lib/services';
-import DiscussProject, { type ServiceGroup } from './DiscussProject';
+import type { ServiceGroup } from '@/client/components/LeadForm/LeadForm';
+import DiscussProject from './DiscussProject';
 
 type DiscussProjectSectionProps = {
 	locale: string;

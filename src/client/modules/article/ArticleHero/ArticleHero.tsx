@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import Breadcrumbs from '@/client/components/Breadcrumbs/Breadcrumbs';
 import PageHero from '@/client/components/PageHero/PageHero';
 import type { CardPost } from '@/client/lib/cards';
+import { TIME_ZONE } from '@/client/config/site';
 
 interface ArticleHeroProps {
 	post: CardPost;
@@ -18,6 +19,7 @@ export default function ArticleHero({ post, locale }: ArticleHeroProps): JSX.Ele
 	const category = post.category;
 
 	const formattedDate = new Date(post.date).toLocaleDateString(locale === 'en' ? 'en-US' : 'uk-UA', {
+		timeZone: TIME_ZONE,
 		year: 'numeric',
 		month: 'long',
 		day: 'numeric'
