@@ -309,11 +309,11 @@
 }
 
 .contact-modal__privacy-link {
-  color: var(--accent);
+  color: var(--logo-mark);
   text-decoration: underline;
   text-underline-offset: 2px;
 
   &:hover {
-    color: var(--accentLight);
+    color: var(--white);
   }
 }

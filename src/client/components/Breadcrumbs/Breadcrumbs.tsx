@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl"
 import { JSX } from "react"
 
 interface BreadcrumbsProps {
-    chapter: "portfolio" | "services" | "blog" | "contacts" | "about" | "calculator";
+    chapter: "portfolio" | "services" | "blog" | "contacts" | "about" | "calculator" | "privacy-policy";
     slug?: string;
     // Для блогу/сервісів: категорія між chapter та slug
     categorySlug?: string;

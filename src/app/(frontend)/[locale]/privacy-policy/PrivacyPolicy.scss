@@ -1,86 +1,33 @@
-.privacy-policy {
-  padding: 120px 0 80px;
-  min-height: 100vh;
-
-  &__content {
-    max-width: 720px;
-    margin: 0 auto;
-
-    h1 {
-      font-size: 40px;
-      font-weight: 700;
-      color: var(--white);
-      margin: 0 0 8px;
-      line-height: 1.2;
-    }
-
-    h2 {
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--white);
-      margin: 40px 0 12px;
-    }
-
-    p {
-      font-size: 15px;
-      line-height: 1.7;
-      color: var(--nav-text);
-      margin: 0 0 16px;
-    }
-
-    ul {
-      margin: 0 0 16px;
-      padding-left: 24px;
-
-      li {
-        font-size: 15px;
-        line-height: 1.7;
-        color: var(--nav-text);
-        margin-bottom: 6px;
-      }
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-
-      &:hover {
-        color: var(--accentLight);
-      }
-    }
-
-    section {
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 8px;
-      margin: 0;
-
-      &:last-child {
-        border-bottom: none;
-      }
-    }
+/* Політика конфіденційності — вигляд тексту, змісту й картки спільний зі статтею; тут лише відмінності */
+.privacy-policy-hero .page-hero__title {
+  // «КОНФІДЕНЦІЙНОСТІ» — одне довге слово: на телефоні розмір від ширини екрана, щоб воно не рвалось
+  @media (max-width: 480px) {
+    font-size: min(28px, 6.2vw);
   }
+}
 
-  &__updated {
-    font-size: 13px !important;
-    color: var(--color-text-tertiary) !important;
-    margin-bottom: 40px !important;
-  }
+.privacy-policy-content {
+  // Після тексту одразу футер (у статті там ще схожі статті)
+  margin-bottom: 96px;
 
   @media (max-width: 768px) {
-    padding: 100px 0 60px;
+    margin-bottom: 56px;
+  }
+}
 
-    &__content {
-      h1 {
-        // «конфіденційності» шрифтом Unbounded 28px ширше за 320px — розмір від ширини екрана, плюс перенос як запасний варіант
-        font-size: clamp(21px, 6.8vw, 28px);
-        overflow-wrap: break-word;
-        hyphens: auto;
-      }
+.privacy-policy {
+  // Розділи короткі: відступ дає заголовок, а не загальне правило для section
+  section {
+    margin: 0;
+    padding: 0;
+  }
 
-      h2 {
-        font-size: 18px;
-      }
-    }
+  section:first-child h2 {
+    margin-top: 0;
+  }
+
+  // Посилань у тексті багато, і вони короткі — підкреслені, щоб їх було видно без наведення
+  a {
+    border-bottom-color: currentColor;
   }
 }
