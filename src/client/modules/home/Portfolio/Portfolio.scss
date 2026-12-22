@@ -65,6 +65,26 @@
 	}
 }
 
+// Перетягування мишею (PortfolioSlider): data-drag="active" — тягнуть, "settling" — доводиться до картки
+.portfolio__track--draggable {
+	@media (hover: hover) and (pointer: fine) {
+		cursor: grab;
+
+		.portfolio__card {
+			cursor: inherit;
+		}
+	}
+}
+
+.portfolio__track[data-drag] {
+	scroll-snap-type: none;
+}
+
+.portfolio__track[data-drag="active"] {
+	cursor: grabbing;
+	user-select: none;
+}
+
 .portfolio__slide {
 	scroll-snap-align: start;
 }
@@ -102,29 +122,17 @@
 .portfolio__card-image {
 	position: relative;
 	display: block;
-	// Пропорція рамки — з макета (370 / 231.25). Обкладинки в CMS різні (760×475, 1200×630), тому фото
-	// не обрізається: вписується повністю (contain), а порожні смуги заповнює розмита копія (--cover).
-	aspect-ratio: 370 / 231.25;
+	// Рамка — пропорція обкладинок (1200 / 630), без порожніх смуг. Інша пропорція (наприклад, скриншот усієї
+	// сторінки) — фото на всю рамку, зайве обрізається знизу: видно перший екран сайту
+	aspect-ratio: 1200 / 630;
 	overflow: hidden;
 	border-bottom: 1px solid var(--card-border);
 	border-radius: 10px;
 	background: var(--portfolio-card-bg);
 
 	img {
-		z-index: 1;
-		object-fit: contain;
-		object-position: center;
-	}
-
-	// Розмита копія під фото: заповнює смуги, коли пропорція обкладинки інша
-	img.portfolio__card-backdrop {
-		z-index: 0;
-		inset: -24px !important;
-		width: calc(100% + 48px) !important;
-		height: calc(100% + 48px) !important;
 		object-fit: cover;
-		filter: blur(18px) brightness(0.55) saturate(1.2);
-		pointer-events: none;
+		object-position: top;
 	}
 }
 
@@ -136,13 +144,13 @@
 }
 
 // Стрілки — у полях за межами карток, на рівні середини зображень
-// Скляні стрілки по центру фото: висота фото = ширина картки × 231.25 / 370 (картка — третина слайдера)
+// Скляні стрілки по центру фото: висота фото = ширина картки × 630 / 1200 (картка — третина слайдера)
 .portfolio__arrow {
 	--card-w: calc((100cqw - 40px) / 3);
 	--glass-bg: rgba(37, 92, 252, 0.16);
 	--glass-blur: 10px;
 	position: absolute;
-	top: calc(var(--card-w) * 231.25 / 370 / 2 - 18px);
+	top: calc(var(--card-w) * 630 / 1200 / 2 - 18px);
 	z-index: 1;
 	display: flex;
 	padding: 0;

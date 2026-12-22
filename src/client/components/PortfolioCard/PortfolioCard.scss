@@ -39,7 +39,8 @@
 .portfolio-card__image {
 	position: relative;
 	display: block;
-	// Рамка 370 / 200 (рішення розробника 2026-11-18); фото розтягнуте на всю рамку (cover) — без розмитих смуг
+	// Рамка 370 / 200 (рішення розробника 2026-11-18); фото на всю рамку (cover) — без розмитих смуг.
+	// Вирівняне по верху: у високих скриншотів (уся сторінка) видно перший екран сайту, а не середину
 	aspect-ratio: 370 / 200;
 	overflow: hidden;
 	border-bottom: 1px solid var(--card-border);
@@ -48,7 +49,7 @@
 
 	img {
 		object-fit: cover;
-		object-position: center;
+		object-position: top;
 	}
 }
 
