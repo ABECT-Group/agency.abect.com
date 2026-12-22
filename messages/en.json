@@ -337,7 +337,7 @@
 		},
 		"cta": {
 			"title": "Ready to start a project?",
-			"text": "Write to us about your idea — we'll discuss the details and offer the best solution. We respond within a day.",
+			"text": "Write to us about your idea — we'll discuss the details and offer the best solution. We respond within one business day.",
 			"button": "Contact Us"
 		}
 	},
@@ -531,7 +531,7 @@
 		},
 		"contact": {
 			"title": "Want a similar project?",
-			"description": "Fill out the form and we'll contact you within an hour",
+			"description": "Fill out the form and we'll contact you within one business day",
 			"formPlaceholder": "Contact Form (Coming Soon)"
 		},
 		"related": {
@@ -541,7 +541,7 @@
 		},
 		"cta": {
 			"title": "Want a result like this?",
-			"text": "Describe your task — we will propose a solution and estimate the cost and timeline. We reply within a day.",
+			"text": "Describe your task — we will propose a solution and estimate the cost and timeline. We reply within one business day.",
 			"button": "Discuss a project"
 		}
 	},
@@ -588,7 +588,7 @@
 		},
 		"cta": {
 			"title": "Ready to Order {service}?",
-			"subtitle": "Leave a request and we'll contact you within an hour",
+			"subtitle": "Leave a request and we'll contact you within one business day",
 			"orderButton": "Leave Request",
 			"consultButton": "Free Consultation"
 		}
@@ -600,7 +600,8 @@
 		"blog": "Blog",
 		"contacts": "Contacts",
 		"about": "About",
-		"calculator": "Calculator"
+		"calculator": "Calculator",
+		"privacy-policy": "Privacy Policy"
 	},
 	"BlogPage": {
 		"title": "Blog on Website Development & Digital Marketing",
@@ -632,7 +633,7 @@
 		},
 		"cta": {
 			"title": "Need a website that brings in customers?",
-			"text": "Tell us about your business — we will suggest the right website format and estimate the cost and timeline. We reply within a day.",
+			"text": "Tell us about your business — we will suggest the right website format and estimate the cost and timeline. We reply within one business day.",
 			"button": "Discuss a project"
 		}
 	},
@@ -747,7 +748,7 @@
 			},
 			{
 				"title": "We Contact You",
-				"description": "Our manager will reach out within 1 business day"
+				"description": "Our manager will reach out within one business day"
 			},
 			{
 				"title": "Project Kickoff",
@@ -761,7 +762,7 @@
 	},
 	"ContactsPage": {
 		"title": "Contact ABECT Web Studio",
-		"subtitle": "Message us on Telegram, call or leave a request, and we will discuss your website. We reply within a day, and the consultation is free.",
+		"subtitle": "Message us on Telegram, call or leave a request, and we will discuss your website. We reply within one business day, and the consultation is free.",
 		"telegramTitle": "Message us on Telegram",
 		"telegramText": "Describe your task in a few words: we will suggest a website format, timeline and estimated cost.",
 		"telegramButton": "Open chat",
@@ -779,7 +780,7 @@
 		"formText": "Tell us about your project and leave your contact details. We will get back to you to discuss it.",
 		"seo": {
 			"title": "Contact ABECT — Order a Website from Our Studio",
-			"description": "Contact ABECT web studio: Telegram, phone, email agency@abect.com. We will discuss your website and estimate the cost — we reply within a day.",
+			"description": "Contact ABECT web studio: Telegram, phone, email agency@abect.com. We will discuss your website and estimate the cost — we reply within one business day.",
 			"keywords": "ABECT contacts, order a website, contact web studio, website development consultation, web studio phone, agency@abect.com"
 		}
 	},

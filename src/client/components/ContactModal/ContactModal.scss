@@ -238,12 +238,12 @@
   }
 
   &__privacy-link {
-    color: var(--color-primary);
+    color: var(--logo-mark);
     text-decoration: underline;
     text-underline-offset: 2px;
 
     &:hover {
-      color: var(--color-primary-hover);
+      color: var(--white);
     }
   }
 

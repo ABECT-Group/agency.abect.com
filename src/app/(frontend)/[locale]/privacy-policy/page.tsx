@@ -1,7 +1,42 @@
 import { setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
-import './PrivacyPolicy.scss';
 import { SITE_URL, CONTACTS } from '@/client/config/site';
+import Breadcrumbs from '@/client/components/Breadcrumbs/Breadcrumbs';
+import PageHero from '@/client/components/PageHero/PageHero';
+// Вигляд — як у статті блогу: зміст ліворуч, текст у картці
+import '@/client/components/ContentWithToc/ContentWithToc.scss';
+import '@/client/components/RichText/RichText.scss';
+import '@/client/components/RichTextHeadings/RichTextHeadings.scss';
+import './PrivacyPolicy.scss';
+
+// Назви розділів — одне джерело для заголовків у тексті й змісту ліворуч
+const SECTIONS_UA = [
+  'Хто ми',
+  'Які дані ми збираємо',
+  'Мета збору даних',
+  'Де зберігаються дані',
+  'Строки зберігання',
+  'Передача третім особам',
+  'Cookies та аналітика',
+  'Ваші права (GDPR)',
+  'Зміни до політики',
+  'Контакти',
+];
+
+const SECTIONS_EN = [
+  'Who We Are',
+  'What Data We Collect',
+  'Purpose of Collection',
+  'Where Data Is Stored',
+  'Retention Period',
+  'Third-Party Sharing',
+  'Cookies & Analytics',
+  'Your Rights (GDPR)',
+  'Changes to This Policy',
+  'Contact',
+];
+
+const sectionId = (number: number) => `section-${number}`;
 
 type Params = { params: Promise<{ locale: string }> };
 
@@ -50,35 +85,64 @@ export default async function PrivacyPolicyPage({ params }: Params) {
   setRequestLocale(locale);
   const isUa = locale === 'ua';
 
+  const sections = isUa ? SECTIONS_UA : SECTIONS_EN;
+  const tocTitle = isUa ? 'Зміст' : 'Contents';
+
   return (
-    <main className="privacy-policy">
-      <div className="container">
-        <article className="privacy-policy__content">
-          {isUa ? <ContentUA /> : <ContentEN />}
-        </article>
-      </div>
+    <main className="page-main">
+      <PageHero
+        className="privacy-policy-hero"
+        title={isUa ? 'Політика конфіденційності' : 'Privacy Policy'}
+        subtitle={isUa ? 'Останнє оновлення: 18 квітня 2026' : 'Last updated: April 18, 2026'}
+        breadcrumbs={<Breadcrumbs chapter="privacy-policy" />}
+      />
+      <section className="content-toc privacy-policy-content">
+        <div className="container container--design">
+          <div className="content-toc__wrapper">
+            <aside className="content-toc__sidebar">
+              <nav className="RichTextHeadings" aria-label={tocTitle}>
+                <div className="RichTextHeadings__title">{tocTitle}</div>
+                <ol className="RichTextHeadings__list">
+                  {sections.map((title, index) => (
+                    <li key={title} className="RichTextHeadings__item">
+                      <a href={`#${sectionId(index + 1)}`}>{title}</a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            </aside>
+            <article className="content-toc__article">
+              <div className="RichText privacy-policy">{isUa ? <ContentUA /> : <ContentEN />}</div>
+            </article>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
 
+function SectionTitle({ sections, number }: { sections: string[]; number: number }) {
+  return (
+    <h2 id={sectionId(number)}>
+      {number}. {sections[number - 1]}
+    </h2>
+  );
+}
+
 function ContentUA() {
-  const updated = '18 квітня 2026';
   return (
     <>
-      <h1>Політика конфіденційності</h1>
-      <p className="privacy-policy__updated">Останнє оновлення: {updated}</p>
-
       <section>
-        <h2>1. Хто ми</h2>
+        <SectionTitle sections={SECTIONS_UA} number={1} />
         <p>
           ABECT — українська веб-студія. Адреса електронної пошти:{' '}
-          <a href="mailto:agency@abect.com">agency@abect.com</a>. Ми є контролером персональних
+          <a href={CONTACTS.emailUrl}>{CONTACTS.email}</a>. Ми є контролером персональних
           даних, які ви надаєте через наш сайт.
         </p>
       </section>
 
       <section>
-        <h2>2. Які дані ми збираємо</h2>
+        <SectionTitle sections={SECTIONS_UA} number={2} />
         <p>Ми збираємо дані виключно через форми зворотного зв&apos;язку на сайті:</p>
         <ul>
           <li><strong>Контактна форма:</strong> ім&apos;я, телефон або email, повідомлення (опціонально).</li>
@@ -92,7 +156,7 @@ function ContentUA() {
       </section>
 
       <section>
-        <h2>3. Мета збору даних</h2>
+        <SectionTitle sections={SECTIONS_UA} number={3} />
         <p>Дані збираються виключно для:</p>
         <ul>
           <li>Зв&apos;язку з вами щодо вашого запиту або проекту.</li>
@@ -102,7 +166,7 @@ function ContentUA() {
       </section>
 
       <section>
-        <h2>4. Де зберігаються дані</h2>
+        <SectionTitle sections={SECTIONS_UA} number={4} />
         <p>
           Всі заявки зберігаються в адміністративній панелі сайту (Payload CMS) на захищеному
           сервері. Доступ до даних мають лише уповноважені співробітники ABECT.
@@ -110,17 +174,17 @@ function ContentUA() {
       </section>
 
       <section>
-        <h2>5. Строки зберігання</h2>
+        <SectionTitle sections={SECTIONS_UA} number={5} />
         <p>
           Ми зберігаємо ваші дані протягом невизначеного терміну — доки менеджер вважає їх
           актуальними для ведення бізнесу. Ви маєте право в будь-який момент запросити видалення
           своїх даних, надіславши запит на{' '}
-          <a href="mailto:agency@abect.com">agency@abect.com</a>.
+          <a href={CONTACTS.emailUrl}>{CONTACTS.email}</a>.
         </p>
       </section>
 
       <section>
-        <h2>6. Передача третім особам</h2>
+        <SectionTitle sections={SECTIONS_UA} number={6} />
         <p>
           Ми не продаємо та не передаємо ваші дані третім особам для маркетингових цілей. Однак при
           надходженні заявки ми надсилаємо повідомлення у закритий Telegram-канал команди ABECT.
@@ -128,7 +192,7 @@ function ContentUA() {
           реагування нашими менеджерами.
         </p>
         <p>
-          Telegram — застосунок третьої сторони ({' '}
+          Telegram — застосунок третьої сторони (
           <a href="https://telegram.org/privacy" target="_blank" rel="noopener noreferrer">
             Політика конфіденційності Telegram
           </a>
@@ -137,7 +201,7 @@ function ContentUA() {
       </section>
 
       <section>
-        <h2>7. Cookies та аналітика</h2>
+        <SectionTitle sections={SECTIONS_UA} number={7} />
         <p>Ми використовуємо такі інструменти аналітики:</p>
         <ul>
           <li>
@@ -164,7 +228,7 @@ function ContentUA() {
       </section>
 
       <section>
-        <h2>8. Ваші права (GDPR)</h2>
+        <SectionTitle sections={SECTIONS_UA} number={8} />
         <p>Якщо ви перебуваєте на території ЄС, ви маєте право:</p>
         <ul>
           <li>Отримати копію своїх даних.</li>
@@ -174,13 +238,13 @@ function ContentUA() {
           <li>Перенести дані.</li>
         </ul>
         <p>
-          Для реалізації прав звертайтесь: <a href="mailto:agency@abect.com">agency@abect.com</a>.
+          Для реалізації прав звертайтесь: <a href={CONTACTS.emailUrl}>{CONTACTS.email}</a>.
           Ми відповімо протягом 30 днів.
         </p>
       </section>
 
       <section>
-        <h2>9. Зміни до політики</h2>
+        <SectionTitle sections={SECTIONS_UA} number={9} />
         <p>
           Ми можемо оновлювати цю політику. Актуальна версія завжди доступна на цій сторінці. Дата
           оновлення вказана вгорі.
@@ -188,10 +252,10 @@ function ContentUA() {
       </section>
 
       <section>
-        <h2>10. Контакти</h2>
+        <SectionTitle sections={SECTIONS_UA} number={10} />
         <p>
           З питань конфіденційності:{' '}
-          <a href="mailto:agency@abect.com">agency@abect.com</a>
+          <a href={CONTACTS.emailUrl}>{CONTACTS.email}</a>
           <br />
           Telegram: <a href={CONTACTS.telegramUrl} target="_blank" rel="noopener noreferrer">{CONTACTS.telegram}</a>
         </p>
@@ -201,23 +265,19 @@ function ContentUA() {
 }
 
 function ContentEN() {
-  const updated = 'April 18, 2026';
   return (
     <>
-      <h1>Privacy Policy</h1>
-      <p className="privacy-policy__updated">Last updated: {updated}</p>
-
       <section>
-        <h2>1. Who We Are</h2>
+        <SectionTitle sections={SECTIONS_EN} number={1} />
         <p>
           ABECT is a Ukrainian web studio. Email:{' '}
-          <a href="mailto:agency@abect.com">agency@abect.com</a>. We are the data controller for
+          <a href={CONTACTS.emailUrl}>{CONTACTS.email}</a>. We are the data controller for
           personal data you provide through our website.
         </p>
       </section>
 
       <section>
-        <h2>2. What Data We Collect</h2>
+        <SectionTitle sections={SECTIONS_EN} number={2} />
         <p>We collect data only through contact forms on our website:</p>
         <ul>
           <li><strong>Contact form:</strong> name, phone or email, message (optional).</li>
@@ -231,7 +291,7 @@ function ContentEN() {
       </section>
 
       <section>
-        <h2>3. Purpose of Collection</h2>
+        <SectionTitle sections={SECTIONS_EN} number={3} />
         <p>Data is collected solely to:</p>
         <ul>
           <li>Contact you regarding your request or project.</li>
@@ -241,7 +301,7 @@ function ContentEN() {
       </section>
 
       <section>
-        <h2>4. Where Data Is Stored</h2>
+        <SectionTitle sections={SECTIONS_EN} number={4} />
         <p>
           All inquiries are stored in the website admin panel (Payload CMS) on a secured server.
           Only authorized ABECT staff have access.
@@ -249,16 +309,16 @@ function ContentEN() {
       </section>
 
       <section>
-        <h2>5. Retention Period</h2>
+        <SectionTitle sections={SECTIONS_EN} number={5} />
         <p>
           We store your data for an indefinite period — as long as our manager considers it relevant
           for business operations. You can request deletion at any time by emailing{' '}
-          <a href="mailto:agency@abect.com">agency@abect.com</a>.
+          <a href={CONTACTS.emailUrl}>{CONTACTS.email}</a>.
         </p>
       </section>
 
       <section>
-        <h2>6. Third-Party Sharing</h2>
+        <SectionTitle sections={SECTIONS_EN} number={6} />
         <p>
           We do not sell or share your data with third parties for marketing purposes. However, when
           an inquiry is submitted, we send a notification to a private ABECT Telegram channel. This
@@ -275,7 +335,7 @@ function ContentEN() {
       </section>
 
       <section>
-        <h2>7. Cookies &amp; Analytics</h2>
+        <SectionTitle sections={SECTIONS_EN} number={7} />
         <p>We use the following analytics tools:</p>
         <ul>
           <li>
@@ -302,7 +362,7 @@ function ContentEN() {
       </section>
 
       <section>
-        <h2>8. Your Rights (GDPR)</h2>
+        <SectionTitle sections={SECTIONS_EN} number={8} />
         <p>If you are located in the EU, you have the right to:</p>
         <ul>
           <li>Receive a copy of your data.</li>
@@ -313,12 +373,12 @@ function ContentEN() {
         </ul>
         <p>
           To exercise these rights, contact us at{' '}
-          <a href="mailto:agency@abect.com">agency@abect.com</a>. We will respond within 30 days.
+          <a href={CONTACTS.emailUrl}>{CONTACTS.email}</a>. We will respond within 30 days.
         </p>
       </section>
 
       <section>
-        <h2>9. Changes to This Policy</h2>
+        <SectionTitle sections={SECTIONS_EN} number={9} />
         <p>
           We may update this policy. The current version is always available on this page. The
           update date is shown above.
@@ -326,10 +386,10 @@ function ContentEN() {
       </section>
 
       <section>
-        <h2>10. Contact</h2>
+        <SectionTitle sections={SECTIONS_EN} number={10} />
         <p>
           Privacy questions:{' '}
-          <a href="mailto:agency@abect.com">agency@abect.com</a>
+          <a href={CONTACTS.emailUrl}>{CONTACTS.email}</a>
           <br />
           Telegram:{' '}
           <a href={CONTACTS.telegramUrl} target="_blank" rel="noopener noreferrer">{CONTACTS.telegram}</a>
