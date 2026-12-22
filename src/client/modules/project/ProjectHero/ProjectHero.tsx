@@ -6,6 +6,7 @@ import Breadcrumbs from '@/client/components/Breadcrumbs/Breadcrumbs';
 import PageHero from '@/client/components/PageHero/PageHero';
 import ArrowButton from '@/client/components/ArrowButton/ArrowButton';
 import type { CardPortfolio } from '@/client/lib/cards';
+import { TIME_ZONE } from '@/client/config/site';
 
 interface ProjectHeroProps {
 	project: CardPortfolio;
@@ -17,6 +18,7 @@ export default function ProjectHero({ project, locale }: ProjectHeroProps): JSX.
 	const t = useTranslations('ProjectDetail');
 
 	const formattedDate = new Date(project.projectDate).toLocaleDateString(locale === 'en' ? 'en-US' : 'uk-UA', {
+		timeZone: TIME_ZONE,
 		year: 'numeric',
 		month: 'long'
 	});

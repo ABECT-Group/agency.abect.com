@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { Link } from '@/client/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import type { CardPost } from '@/client/lib/cards';
+import { TIME_ZONE } from '@/client/config/site';
 // Картка статті — та сама, що картка проєкту (рішення розробника 2026-11-18): стилі PortfolioCard
 import '../PortfolioCard/PortfolioCard.scss';
 import './BlogCard.scss';
@@ -26,6 +27,7 @@ export default function BlogCard({ post, locale, eager = false }: BlogCardProps)
 
 	// Локаль маршруту `ua` — не код мови: для дати потрібна `uk-UA` (ISS-059)
 	const formattedDate = new Date(post.date).toLocaleDateString(locale === 'en' ? 'en-US' : 'uk-UA', {
+		timeZone: TIME_ZONE,
 		year: 'numeric',
 		month: 'long'
 	});

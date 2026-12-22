@@ -4,6 +4,7 @@ import { JSX } from 'react';
 import { useTranslations } from 'next-intl';
 import { Mail, Send } from 'lucide-react';
 import ArrowButton from '@/client/components/ArrowButton/ArrowButton';
+import { CONTACTS } from '@/client/config/site';
 import './CtaSection.scss';
 
 interface CtaSectionProps {
@@ -25,11 +26,11 @@ export default function CtaSection({ namespace }: CtaSectionProps): JSX.Element 
 					</h2>
 					<p className="cta-section__text">{t('cta.text')}</p>
 					<div className="cta-section__contacts">
-						<a href="mailto:agency@abect.com" className="cta-section__link">
+						<a href={CONTACTS.emailUrl} className="cta-section__link">
 							<Mail size={16} aria-hidden="true" />
-							agency@abect.com
+							{CONTACTS.email}
 						</a>
-						<a href="https://t.me/+380980275819" className="cta-section__link" target="_blank" rel="noopener noreferrer">
+						<a href={CONTACTS.telegramUrl} className="cta-section__link" target="_blank" rel="noopener noreferrer">
 							<Send size={16} aria-hidden="true" />
 							Telegram
 						</a>

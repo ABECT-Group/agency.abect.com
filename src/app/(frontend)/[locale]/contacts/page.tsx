@@ -93,7 +93,7 @@ export default async function ContactsServerPage({ params }: Params) {
 	return (
 		<Fragment>
 			<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
-			<ContactsPage locale={locale} />
+			<ContactsPage />
 		</Fragment>
 	);
 }

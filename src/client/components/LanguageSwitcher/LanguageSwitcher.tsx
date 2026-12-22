@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
-import { Link, usePathname } from '@/client/i18n/navigation';
+import { getPathname, usePathname } from '@/client/i18n/navigation';
 import './LanguageSwitcher.scss';
 
 // Підписи як у макеті.
@@ -28,8 +29,8 @@ export default function LanguageSwitcher() {
 				return (
 					<Link
 						key={item.code}
-						href={pathname}
-						locale={item.code}
+						// Не Link з next-intl: з `locale` він додає префікс і мові за замовчуванням (/ua/…) — зайвий редирект 307
+						href={getPathname({ href: pathname, locale: item.code })}
 						hrefLang={item.lang}
 						className={`language-switcher__option${isActive ? ' active' : ''}`}
 						// Доступна назва містить видимий текст («Ua — Українська»): вимога WCAG 2.5.3 (Lighthouse label-content-name-mismatch)
