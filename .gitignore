@@ -44,3 +44,6 @@ yarn-debug.log*
 
 # інструкції для агентів, які генерує next dev
 AGENTS.md
+
+# Копії текстів CMS (npm run cms:contacts:apply)
+/backups/
